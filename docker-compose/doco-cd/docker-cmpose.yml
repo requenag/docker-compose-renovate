@@ -1,0 +1,10 @@
+services:
+  doco-cd:
+    image: ghcr.io/kimdre/doco-cd:0.146.0
+    environment:
+      DOCKER_HOST: tcp://docker-host.example.com:2375
+      DATA_MOUNT_PATH: /data
+      DATA_HOST_PATH: /srv/doco-cd-data
+    volumes:
+      # Shared storage that is also mounted at this path on the remote Docker host.
+      - /srv/doco-cd-data:/data
